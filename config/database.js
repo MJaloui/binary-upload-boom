@@ -5,8 +5,9 @@ const connectDB = async () => {
     const conn = await mongoose.connect(process.env.DB_STRING, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
-      useFindAndModify: false,
-      useCreateIndex: true,
+      // doesn't support new version, delete next two lines
+      // useFindAndModify: false,
+      // useCreateIndex: true,
     });
 
     console.log(`MongoDB Connected: ${conn.connection.host}`);
